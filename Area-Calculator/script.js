@@ -1,6 +1,3 @@
-
-
-
 // // Area of A Square
 // // Formula: l ** 2
 // let side = 10;
@@ -109,31 +106,31 @@ buttonS.addEventListener("click", function () {
 // Area of A Circle
 // Formula: Math.PI * r ** 2
 
-let radius = document.getElementById('radius');
+let radius = document.getElementById("radius");
 
-let buttonC = document.getElementById('circleButton');
-let resultC = document.getElementById('circleResult');
+let buttonC = document.getElementById("circleButton");
+let resultC = document.getElementById("circleResult");
 
-buttonC.addEventListener("click", function() {
-  let r = Number(radius.value)
+buttonC.addEventListener("click", function () {
+  let r = Number(radius.value);
 
-  let area = Math.PI * r ** 2
+  let area = Math.PI * r ** 2;
 
-  resultC.textContent = area + " cm**2"
+  resultC.textContent = area + " cm**2";
 });
 
 // Area of A Quadrilateral
 // Formula: 1/2 * d * (h1 + h2)
 
-let lenght = document.getElementById('length');
+let lenght = document.getElementById("length");
 
-let heigth1 = document.getElementById('heigth1');
-let heigth2 = document.getElementById('heigth2');
+let heigth1 = document.getElementById("heigth1");
+let heigth2 = document.getElementById("heigth2");
 
-let buttonQ = document.getElementById('quadButton');
-let resultQ = document.getElementById('quadResult');
+let buttonQ = document.getElementById("quadButton");
+let resultQ = document.getElementById("quadResult");
 
-buttonQ.addEventListener("click", function() {
+buttonQ.addEventListener("click", function () {
   let d = Number(lenght.value);
 
   let h1 = Number(heigth1.value);
@@ -142,5 +139,5 @@ buttonQ.addEventListener("click", function() {
 
   let area = 0.5 * d * (h1 + h2);
 
-  resultQ.innerHTML = area + " cm**2"
-})
+  resultQ.innerHTML = area + " cm**2";
+});
