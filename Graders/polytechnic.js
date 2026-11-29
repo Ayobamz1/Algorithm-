@@ -16,7 +16,7 @@ let checkButton = document.getElementById("calculate-poly-gpa-btn");
 let resultBox = document.getElementById("poly-result");
 let resultText = document.getElementById("poly-gpa");
 
-checkButton.addEventListener("click", function () {
+function calculatePoly() {
   let course = document.getElementById("course-name").value;
   let unit = document.getElementById("course-unit").value;
 
@@ -39,4 +39,4 @@ checkButton.addEventListener("click", function () {
   resultText.innerHTML = course + ": " + result;
 
   resultBox.style.display = "block";
-});
+};

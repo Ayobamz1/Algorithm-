@@ -51,7 +51,7 @@ let checkButton = document.getElementById("check-grade-btn");
 let resultBox = document.getElementById("secondary-result");
 let resultText = document.getElementById("secondary-result-text");
 
-checkButton.addEventListener("click", function () {
+function checkGrade() {
   let subject = document.getElementById("subject-name").value.trim();
   let scoreInput = document.getElementById("subject-score").value;
 
@@ -75,4 +75,4 @@ checkButton.addEventListener("click", function () {
     subject + ": " + score + "% — " + result.grade + " (" + result.remark + ")";
 
   resultBox.style.display = "block";
-});
+}

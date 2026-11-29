@@ -18,7 +18,7 @@ let checkButton = document.getElementById("calculate-gpa-btn");
 let resultBox = document.getElementById("university-result");
 let resultText = document.getElementById("university-gpa");
 
-checkButton.addEventListener("click", function () {
+function calculateGpa() {
   let gpaInput = document.getElementById("student-gpa").value;
 
   if (gpaInput === "") {
@@ -40,4 +40,4 @@ checkButton.addEventListener("click", function () {
   resultText.textContent = result;
 
   resultBox.style.display = "block";
-});
+};

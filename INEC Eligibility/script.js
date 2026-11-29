@@ -1,12 +1,13 @@
 function check() {
-  let birthDate = document.getElementById("input").value;
+  let birthYear = document.getElementById("input").value;
   let displayArea = document.getElementById("display");
 
-  if (birthDate == "") {
-    alert("input should not be empty");
+  if (birthYear == "") {
+    alert("Input should not be empty");
+    return;
   }
 
-  let currentDate = new Date().getFullYear();
+  let currentYear = new Date().getFullYear();
   console.log(currentDate);
 
   let age = currentYear - Number(birthYear);
@@ -14,6 +15,6 @@ function check() {
   if (age >= 18) {
     displayArea.innerHTML = `<p>You can vote</p>`;
   } else if (age < 18) {
-    displayArea.innerHTML = `<p>You are not eligible to vote, you still have ${18 - age} years to vote<p>`;
+    displayArea.innerHTML = `<p>You are not eligible to vote, you still have ${18 - age} years to vote</p>`;
   }
 }
