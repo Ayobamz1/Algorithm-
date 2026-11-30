@@ -2,13 +2,13 @@ function check() {
   let birthYear = document.getElementById("input").value;
   let displayArea = document.getElementById("display");
 
-  if (birthYear == "") {
+  if (birthYear === "") {
     alert("Input should not be empty");
     return;
   }
 
   let currentYear = new Date().getFullYear();
-  console.log(currentDate);
+  // console.log(currentDate);
 
   let age = currentYear - Number(birthYear);
 
