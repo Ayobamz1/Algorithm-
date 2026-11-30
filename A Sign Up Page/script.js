@@ -37,7 +37,6 @@
 
 // console.log(student.address.country);
 
-
 // Objects and Functions ----- Methods
 
 // let student = {
@@ -51,11 +50,11 @@
 // student.introduce()
 
 let student = {
-    name: 'Ayobamz',
+  name: "Ayobamz",
 
-    introduce: function() {
-        console.log("My name is " + this.name);
-    }
-}
+  introduce: function () {
+    console.log("My name is " + this.name);
+  },
+};
 
-student.introduce()
+student.introduce();

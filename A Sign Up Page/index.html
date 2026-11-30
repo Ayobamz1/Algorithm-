@@ -1,11 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Objects</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusReg - Student Registration</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <span class="logo-icon">C</span>
+        <h2>CampusReg</h2>
+      </div>
+
+      <p>Student Registration Portal</p>
+    </header>
+
+    <main class="container">
+      <section class="welcome-section">
+        <span class="tag">STUDENT PORTAL</span>
+
+        <h1>Your future starts here.</h1>
+
+        <p>
+          Create your student account and become part of our growing academic
+          community.
+        </p>
+      </section>
+
+      <section class="registration-card">
+        <div class="form-heading">
+          <h2>Create Your Account</h2>
+          <p>Enter your details to get registered.</p>
+        </div>
+
+        <form id="registration-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="first-name">First Name</label>
+
+              <input
+                type="text"
+                id="first-name"
+                placeholder="Enter your first name"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="last-name">Last Name</label>
+
+              <input
+                type="text"
+                id="last-name"
+                placeholder="Enter your last name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+
+            <input
+              type="tel"
+              id="phone"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="age">Age</label>
+
+              <input
+                type="number"
+                id="age"
+                placeholder="Enter your age"
+                min="1"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="department">Department</label>
+
+              <select id="department" required>
+                <option value="">Select department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Business Administration">
+                  Business Administration
+                </option>
+                <option value="Mass Communication">Mass Communication</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm Password</label>
+
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+
+          <button type="submit" id="register-btn">Create Account</button>
+        </form>
+
+        <!-- Registration result -->
+
+        <div class="result-box" id="registration-result">
+          <div class="success-icon">✓</div>
+
+          <h3>Registration Successful!</h3>
+
+          <p>Your unique student ID is:</p>
+
+          <h2 id="student-id">--</h2>
+        </div>
+      </section>
+
+      <!-- Registered students will appear here -->
+
+      <section class="students-section">
+        <h2>Registered Students</h2>
+
+        <p>Students who have successfully registered will appear here.</p>
+
+        <div id="students-list">
+          <p class="empty-message">No students registered yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 CampusReg. Student Registration System.</p>
+    </footer>
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
