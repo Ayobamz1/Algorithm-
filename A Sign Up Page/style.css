@@ -257,3 +257,10 @@ footer {
     gap: 0;
   }
 }
+
+.inputs {
+  font-size: 30px;
+  font-weight: 400;
+  text-align: center;
+  display: none;
+}
