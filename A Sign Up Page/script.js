@@ -1,9 +1,7 @@
 let userInfo = JSON.parse(localStorage.getItem("info")) || [];
-const signUp = (event) => {
-  event.preventDefault();
-
-  let firstName = document.getElementById("first-name").value;
-  let lastName = document.getElementById("last-name").value;
+const signUp = () => {
+  let firstName = document.getElementById("firstName").value;
+  let lastName = document.getElementById("lastName").value;
   let email = document.getElementById("email").value;
   let password = document.getElementById("password").value;
   let errorMsg = document.getElementById("errorMsg");
@@ -28,10 +26,9 @@ const signUp = (event) => {
 
     userInfo.push(user);
     localStorage.setItem("info", JSON.stringify(userInfo));
-    console.log(userInfo);
+    // console.log(userInfo);
     displayUser();
   }
-
   document.getElementById("firstName").value = "";
   document.getElementById("lastName").value = "";
   document.getElementById("email").value = "";
@@ -45,12 +42,24 @@ const displayUser = () => {
     const element = userInfo[index];
     document.getElementById("display").innerHTML +=
       `<div class="card mt-4 w-50 bg-dark mx-auto border-sm">
-    <div class="card-body"
+    <div class="card-body">
     <h4 class="card-title text-white text-center my-2">${index + 1}</h4>
     <p class="card-text text-white text-center my-2">${element.firstName}</p>
-        <p class="card-text text-white text-center my-2">${element.lastName}</p>
-            <p class="card-text text-white text-center my-2">${element.email}</p>
+    <p class="card-text text-white text-center my-2">${element.lastName}</p>
+    <button onclick="deleteItem(${index})" class="btn btn-danger mx-auto d-block">Delete</button>
     </div>
     </div>`;
   }
 };
+
+const deleteItem = (i) => {
+  let check = confirm("Are you sure you want to delete?");
+
+  if (check) {
+    userInfo.splice(i, 1);
+    localStorage.setItem("info", JSON.stringify(userInfo));
+    displayUser();
+  }
+};
+
+displayUser();

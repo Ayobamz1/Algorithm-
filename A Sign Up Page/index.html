@@ -3,142 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>CampusReg - Student Registration</title>
-
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-    <header class="navbar">
-      <div class="logo">
-        <span class="logo-icon">C</span>
-        <h2>CampusReg</h2>
-      </div>
+    <div
+      class="col-9 col-lg-6 col-md-5 mx-auto mt-2 p-5 bg-secondary border border-4 border-info"
+    >
+      <h2 class="text-center py-2">SIGN UP</h2>
+      <p
+        style="display: none"
+        class="alert alert-danger text-center animate_animated animate-bounce"
+        id="errorMsg"
+      >
+        All Inputs Are Required
+      </p>
+      <input
+        type="text"
+        class="form-control form-control-sm shadow-none mt-2"
+        placeholder="Enter your first name here"
+        id="firstName"
+      />
+      <input
+        type="text"
+        class="form-control form-control-sm shadow-none mt-2"
+        placeholder="Enter your last name here"
+        id="lastName"
+      />
+      <input
+        type="text"
+        class="form-control form-control-sm shadow-none mt-2"
+        placeholder="Enter your email here"
+        id="email"
+      />
+      <input
+        type="text"
+        class="form-control form-control-sm shadow-none mt-2"
+        placeholder="******"
+        id="password"
+      />
+      <button onclick="signUp()" class="w-100 btn btn-dark mt-4">
+        Create Account
+      </button>
+    </div>
+    <div id="display"></div>
 
-      <p>Student Registration Portal</p>
-    </header>
-
-    <main class="container">
-      <section class="welcome-section">
-        <span class="tag">STUDENT PORTAL</span>
-
-        <h1>Your future starts here.</h1>
-
-        <p>
-          Create your student account and become part of our growing academic
-          community.
-        </p>
-      </section>
-
-      <section class="registration-card">
-        <div class="form-heading">
-          <h2>Create Your Account</h2>
-
-          <p>Enter your details to get registered.</p>
-        </div>
-
-        <p class="inputs" id="errorMsg">All inputs are required.</p>
-
-        <form id="registration-form">
-          <div class="form-row">
-            <div class="input-group">
-              <label for="first-name">First Name</label>
-
-              <input
-                type="text"
-                id="first-name"
-                placeholder="Enter your first name"
-                required
-              />
-            </div>
-
-            <div class="input-group">
-              <label for="last-name">Last Name</label>
-
-              <input
-                type="text"
-                id="last-name"
-                placeholder="Enter your last name"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label for="email">Email Address</label>
-
-            <input
-              type="email"
-              id="email"
-              placeholder="example@email.com"
-              required
-            />
-          </div>
-
-          <div class="input-group">
-            <label for="department">Department</label>
-
-            <select id="department" required>
-              <option value="">Select department</option>
-
-              <option value="Computer Science">Computer Science</option>
-
-              <option value="Engineering">Engineering</option>
-
-              <option value="Medicine">Medicine</option>
-
-              <option value="Business Administration">
-                Business Administration
-              </option>
-
-              <option value="Mass Communication">Mass Communication</option>
-            </select>
-          </div>
-
-          <div class="input-group">
-            <label for="password">Password</label>
-
-            <input
-              type="password"
-              id="password"
-              placeholder="Create a password"
-              required
-            />
-          </div>
-
-          <button type="submit" id="register-btn" onclick="signUp()">Create Account</button>
-        </form>
-
-        <!-- Registration result -->
-
-        <div class="result-box" id="registration-result">
-          <div class="success-icon">✓</div>
-
-          <h3>Registration Successful!</h3>
-
-          <p>Your unique student ID is:</p>
-
-          <h2 id="student-id">--</h2>
-        </div>
-      </section>
-
-      <!-- Registered students -->
-
-      <section class="students-section">
-        <h2>Registered Students</h2>
-
-        <p>Students who have successfully registered will appear here.</p>
-
-        <div id="students-list">
-          <p class="empty-message" id="display">No students registered yet.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>© 2026 CampusReg. Student Registration System.</p>
-    </footer>
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
 
     <script src="script.js"></script>
   </body>
