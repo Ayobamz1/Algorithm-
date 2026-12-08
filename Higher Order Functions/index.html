@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Higher Order Functions</title>
+
+    <link
+      rel="stylesheet"
+      href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <div class="contanier-fluid">
+      <div class="container mt-4">
+        <div class="border rounded-3 overflow-auto">
+          <div class="row m-3 p-2 shadow-sm">
+            <div class="col-6">
+              <input
+                type="text"
+                id="searchBar"
+                class="form-control"
+                placeholder="search"
+              />
+            </div>
+            <div class="col-6">
+              <input
+                type="text"
+                id="filterBar"
+                class="form-control"
+                placeholder="filter by salary"
+              />
+            </div>
+          </div>
+          <table class="table table-striped mb-0">
+            <thead class="table-primary">
+              <tr>
+                <th scope="col">S/N</th>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Age</th>
+                <th scope="col">Salary</th>
+              </tr>
+            </thead>
+            <tbody id="display"></tbody>
+          </table>
+          <div class="d-block text-xl-end p-4">
+            Total Salary: <span id="tSalary" class="fw-bold">5000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
