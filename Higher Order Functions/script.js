@@ -99,7 +99,7 @@ const displayStudent = (data) => {
         </tr>`;
   });
 };
-displayStudent();
+displayStudent(students);
 
 // const filterStudent = () => {
 //     const lessThanOthers = students.filter((stuffs, i) => {
@@ -118,6 +118,12 @@ const filterStudent = () => {
   displayStudent(lessThanOthers);
 };
 
+const filterName = () => {
+  const studentName = searchBar.value;
+
+  const
+}
+
 // filterStudent();
 
 const SumSalary = () => {
@@ -132,4 +138,12 @@ const SumSalary = () => {
 
 SumSalary();
 
-// const sortData
+// const sortData = () => {
+//   const dummy = ["jaye", 'ojo', 'shola', 'ade']
+//   const dummy2 = [1, 4, 19, 10, 4 ,2, 6, 9, 30]
+//   const sorted = dummy.sort()
+//   const sortNum = dummy2.sort((d, x) => d - x)
+//   console.log(sorted, sortNum);
+// }
+
+// sortData();
