@@ -99,6 +99,24 @@ const students = [
 //         </tr>`;
 //   });
 // };
+
+const displayStudent = (data) => {
+  display.innerHTML = "";
+
+  if (data.length === 0) {
+    display.innerHTML = `<tr><td colspan="6" class="text-center">No matching students found</td></tr>`;
+    return;
+  } data.map((items, i) => {
+    display.innerHTML += `<tr>
+            <td scope="row">${i + 1}</td>
+            <td>${items.firstName}</td>
+            <td>${items.lastName}</td>
+            <td>${items.email}</td>
+            <td>${items.age}</td>
+            <td>${items.salary}</td>
+        </tr>`;
+  });
+};
 displayStudent(students);
 
 // const filterStudent = () => {
@@ -111,7 +129,12 @@ displayStudent(students);
 const filterStudent = () => {
   const maxSalary = filterBar.value;
 
-  const lessThanOthers = students.filter((stuffs, i) => {
+  if (!maxSalary) {
+    displayStudent(students)
+    return;
+  }
+
+  const lessThanOthers = students.filter((stuffs) => {
     return stuffs.salary <= Number(maxSalary);
   });
 
@@ -119,12 +142,12 @@ const filterStudent = () => {
 };
 
 const searchStudent = () => {
-  const studentName = searchBar.value;
+  const studentName = searchBar.value.toLowerCase();
 
   const names = students.filter((stuffs) => {
-    return ( stuffs.firstName.toLocaleUpperCase().includes(studentName) || stuffs.lastName.toLowerCase().includes(studentName) )
+    return ( stuffs.firstName.toLowerCase().includes(studentName) || stuffs.lastName.toLowerCase().includes(studentName) )
   })
-searchStudent(names);
+displayStudent(names);
 }
 
 
