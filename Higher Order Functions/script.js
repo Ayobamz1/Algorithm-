@@ -85,20 +85,20 @@ const students = [
 //   }
 // };
 
-const displayStudent = (data) => {
-  display.innerHTML = "";
+// const displayStudent = (data) => {
+//   display.innerHTML = "";
 
-  (data.length > 0 ? data : students).map((items, i) => {
-    display.innerHTML += `<tr>
-            <td scope="row">${i}</td>
-            <td>${items.firstName}</td>
-            <td>${items.lastName}</td>
-            <td>${items.email}</td>
-            <td>${items.age}</td>
-            <td>${items.salary}</td>
-        </tr>`;
-  });
-};
+//   (data.length > 0 ? data : students).map((items, i) => {
+//     display.innerHTML += `<tr>
+//             <td scope="row">${i}</td>
+//             <td>${items.firstName}</td>
+//             <td>${items.lastName}</td>
+//             <td>${items.email}</td>
+//             <td>${items.age}</td>
+//             <td>${items.salary}</td>
+//         </tr>`;
+//   });
+// };
 displayStudent(students);
 
 // const filterStudent = () => {
@@ -118,10 +118,15 @@ const filterStudent = () => {
   displayStudent(lessThanOthers);
 };
 
-const filterName = () => {
+const searchStudent = () => {
   const studentName = searchBar.value;
 
+  const names = students.filter((stuffs) => {
+    return ( stuffs.firstName.toLocaleUpperCase().includes(studentName) || stuffs.lastName.toLowerCase().includes(studentName) )
+  })
+searchStudent(names);
 }
+
 
 // filterStudent();
 
