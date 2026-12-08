@@ -121,7 +121,6 @@ const filterStudent = () => {
 const filterName = () => {
   const studentName = searchBar.value;
 
-  const
 }
 
 // filterStudent();
