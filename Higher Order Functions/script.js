@@ -106,7 +106,8 @@ const displayStudent = (data) => {
   if (data.length === 0) {
     display.innerHTML = `<tr><td colspan="6" class="text-center">No matching students found</td></tr>`;
     return;
-  } data.map((items, i) => {
+  }
+  data.map((items, i) => {
     display.innerHTML += `<tr>
             <td scope="row">${i + 1}</td>
             <td>${items.firstName}</td>
@@ -127,29 +128,32 @@ displayStudent(students);
 // };
 
 const filterStudent = () => {
-  const maxSalary = filterBar.value;
+  const query = filterBar.value;
 
-  if (!maxSalary) {
+  if (!query) {
     displayStudent(students)
     return;
   }
 
-  const lessThanOthers = students.filter((stuffs) => {
-    return stuffs.salary <= Number(maxSalary);
+  const filtered = students.filter((stuffs) => {
+    return (String(stuffs.salary).includes(query) || String(stuffs.age).includes(query)
+  );
   });
 
-  displayStudent(lessThanOthers);
+  displayStudent(filtered);
 };
 
 const searchStudent = () => {
   const studentName = searchBar.value.toLowerCase();
 
   const names = students.filter((stuffs) => {
-    return ( stuffs.firstName.toLowerCase().includes(studentName) || stuffs.lastName.toLowerCase().includes(studentName) )
-  })
-displayStudent(names);
-}
-
+    return (
+      stuffs.firstName.toLowerCase().includes(studentName) ||
+      stuffs.lastName.toLowerCase().includes(studentName)
+    );
+  });
+  displayStudent(names);
+};
 
 // filterStudent();
 
